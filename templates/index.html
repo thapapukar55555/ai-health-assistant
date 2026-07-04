@@ -1,0 +1,496 @@
+<!--<!doctype html>-->
+<!--<html lang="en">-->
+<!--  <head>-->
+<!--    <meta charset="utf-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1">-->
+<!--    <title>Care Center</title>-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">-->
+<!--  </head>-->
+<!--  <body>-->
+<!--  <style>-->
+<!--      .logo{-->
+<!--          width:50px;-->
+<!--          height: 50px;-->
+<!--          color:black;-->
+<!--          margin-top:0;-->
+<!--          margin-left:2;-->
+<!--      }-->
+<!--      .myimage{-->
+<!--             width:50px;-->
+<!--          height: 50px;-->
+<!--          /*color:black;*/-->
+<!--          /*margin-top:0;*/-->
+<!--          /*margin-left:2;*/-->
+<!--          border:2px solid black;-->
+<!--          border-radius:20px;-->
+<!--      }-->
+<!--  </style>-->
+
+<!--&lt;!&ndash;  this is navbar&ndash;&gt;-->
+<!--<nav class="navbar navbar-expand-lg navbar-dark bg-dark">-->
+<!--  <div class="container-fluid">-->
+<!--      <div class="logo">-->
+<!--          <img class="myimage" src="{{url_for('static',filename='med.png')}}" alt>-->
+<!--      </div>-->
+<!--    <a class="navbar-brand" href="">HealthCenter</a>-->
+<!--    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">-->
+<!--      <span class="navbar-toggler-icon"></span>-->
+<!--    </button>-->
+<!--    <div class="collapse navbar-collapse" id="navbarSupportedContent">-->
+<!--      <ul class="navbar-nav me-auto mb-2 mb-lg-0">-->
+<!--        <li class="nav-item">-->
+<!--          <a class="nav-link active" aria-current="page" href="/">Home</a>-->
+<!--        </li>-->
+<!--        <li class="nav-item">-->
+<!--          <a class="nav-link" href="/about">About</a>-->
+<!--        </li>-->
+<!--          <li class="nav-item">-->
+<!--          <a class="nav-link" href="/contact">Contact</a>-->
+<!--        </li>-->
+<!--            <li class="nav-item">-->
+<!--          <a class="nav-link" href="/developer">Developer</a>-->
+<!--        </li>-->
+<!--            <li class="nav-item">-->
+<!--          <a class="nav-link" href="/blog">Blog</a>-->
+<!--        </li>-->
+<!--&lt;!&ndash;        <li class="nav-item dropdown">&ndash;&gt;-->
+<!--&lt;!&ndash;          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">&ndash;&gt;-->
+<!--&lt;!&ndash;            Dropdown&ndash;&gt;-->
+<!--&lt;!&ndash;          </a>&ndash;&gt;-->
+<!--&lt;!&ndash;          <ul class="dropdown-menu">&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a class="dropdown-item" href="#">Action</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a class="dropdown-item" href="#">Another action</a></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><hr class="dropdown-divider"></li>&ndash;&gt;-->
+<!--&lt;!&ndash;            <li><a class="dropdown-item" href="#">Something else here</a></li>&ndash;&gt;-->
+<!--          </ul>-->
+<!--        </li>-->
+<!--        <li class="nav-item">-->
+<!--          <a class="nav-link disabled" aria-disabled="true">Disabled</a>-->
+<!--        </li>-->
+<!--      </ul>-->
+<!--      <form class="d-flex" role="search">-->
+<!--        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>-->
+<!--        <button class="btn btn-outline-success" type="submit">Search</button>-->
+<!--      </form>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</nav>-->
+<!--    <h1 class="text-center">Heath Care</h1>-->
+<!--  <div class="container mt-4 my-4" style="background: black;color: white;border-radius:15px;padding: 50px">-->
+<!--      <form action="/predict" method="post">-->
+<!--          <div class="form-group">-->
+<!--              <label for="symptoms">Type Symptoms</label>-->
+<!--              <input type="text" class="form-control" name="symptoms" placeholder="Use Symptoms like Itching,Coughing....">-->
+<!--          </div>-->
+<!--          <br>-->
+<!--          <button class="btn btn-danger" style="width: 100%;padding: 14px;margin-bottom: 5px">Predict</button>-->
+<!--      </form>-->
+<!--  </div>-->
+
+<!--  {%if predict_disease%}-->
+<!-- <h1 class="text-center mt-4 my-4">AI Results</h1>-->
+<!--  <div class="container">-->
+<!--      <div class="result-container">-->
+<!--      <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#diseaseModal" style="padding:4px;margin:5px 40px 5px 0;font-size: 20px;font-weight: bold;width:140px;border-radius: 5px;background: #F39334;color:black;">Disease</button>-->
+<!--      <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#decriptionModal" style="padding:4px;margin:5px 40px 5px 0;font-size: 20px;font-weight: bold;width:140px;border-radius: 5px;background: #F39334;color:black;">Description</button>-->
+<!--      <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#precautionModal" style="padding:4px;margin:5px 40px 5px 0;font-size: 20px;font-weight: bold;width:140px;border-radius: 5px;background: #F39334;color:black;">Precaution</button>-->
+<!--&lt;!&ndash;      <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#medicationModal" style="padding:4px;margin:5px 40px 5px 0;font-size: 20px;font-weight: bold;width:140px;border-radius: 5px;background: #F39334;color:black;">Medications</button>&ndash;&gt;-->
+<!--      <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#workoutsModal" style="padding:4px;margin:5px 40px 5px 0;font-size: 20px;font-weight: bold;width:140px;border-radius: 5px;background: #F39334;color:black;">Workouts</button>-->
+<!--      <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#dietsModal" style="padding:4px;margin:5px 40px 5px 0;font-size: 20px;font-weight: bold;width:140px;border-radius: 5px;background: #F39334;color:black;">Diets</button>-->
+<!--      </div>-->
+<!--  </div>-->
+<!--  {%endif%}-->
+<!--<div class="modal fade" id="diseaseModal" tabindex="-1" aria-labelledby="diseaseModalLabel" aria-hidden="true">-->
+<!--  <div class="modal-dialog">-->
+<!--    <div class="modal-content">-->
+<!--      <div class="modal-header" style="bakground-color:#020606;color:white;">-->
+<!--        <h5 class="modal-title">Modal title</h5>-->
+<!--        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
+<!--      </div>-->
+<!--      <div class="modal-body" style="background-color: #modal-body-color;">-->
+<!--        <p>{{predict_disease}}</p>-->
+<!--      </div>-->
+<!--      <div class="modal-footer">-->
+<!--        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+<!--        <button type="button" class="btn btn-primary">Save changes</button>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+
+<!--<div class="modal fade" id="decriptionModal" tabindex="-1" aria-labelledby="decriptionModalLabel" aria-hidden="true">-->
+<!--  <div class="modal-dialog">-->
+<!--    <div class="modal-content">-->
+<!--      <div class="modal-header" style="bakground-color:#020606;color:white;">-->
+<!--        <h5 class="modal-title">Modal title</h5>-->
+<!--        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
+<!--      </div>-->
+<!--      <div class="modal-body" style="background-color: #modal-body-color;">-->
+<!--        <p>{{dis_desc}}</p>-->
+<!--      </div>-->
+<!--      <div class="modal-footer">-->
+<!--        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+<!--        <button type="button" class="btn btn-primary">Save changes</button>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+
+<!--<div class="modal fade" id="precautionModal" tabindex="-1" aria-labelledby="precautionModalLabel" aria-hidden="true">-->
+<!--  <div class="modal-dialog">-->
+<!--    <div class="modal-content">-->
+<!--      <div class="modal-header" style="bakground-color:#020606;color:white;">-->
+<!--        <h5 class="modal-title">Modal title</h5>-->
+<!--        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
+<!--      </div>-->
+<!--      <div class="modal-body" style="background-color: #modal-body-color;">-->
+<!--        <ul>-->
+<!--            {% for i in dis_prec %}-->
+
+<!--            <li>{{i}}</li>-->
+<!--            {% endfor %}-->
+<!--        </ul>-->
+<!--&lt;!&ndash;          <p>{{dis_prec}}</p>&ndash;&gt;-->
+<!--      </div>-->
+<!--      <div class="modal-footer">-->
+<!--        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+<!--        <button type="button" class="btn btn-primary">Save changes</button>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash;<div class="modal fade" id="medicationModal" tabindex="-1" aria-labelledby="medicationModalLabel" aria-hidden="true">&ndash;&gt;-->
+<!--&lt;!&ndash;  <div class="modal-dialog">&ndash;&gt;-->
+<!--&lt;!&ndash;    <div class="modal-content">&ndash;&gt;-->
+<!--&lt;!&ndash;      <div class="modal-header" style="bakground-color:#020606;color:white;">&ndash;&gt;-->
+<!--&lt;!&ndash;        <h5 class="modal-title">Modal title</h5>&ndash;&gt;-->
+<!--&lt;!&ndash;        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>&ndash;&gt;-->
+<!--&lt;!&ndash;      </div>&ndash;&gt;-->
+<!--&lt;!&ndash;      <div class="modal-body" style="background-color: #modal-body-color;">&ndash;&gt;-->
+<!--&lt;!&ndash;        <p>{{dis_prec}}</p>&ndash;&gt;-->
+<!--&lt;!&ndash;      </div>&ndash;&gt;-->
+<!--&lt;!&ndash;      <div class="modal-footer">&ndash;&gt;-->
+<!--&lt;!&ndash;        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>&ndash;&gt;-->
+<!--&lt;!&ndash;        <button type="button" class="btn btn-primary">Save changes</button>&ndash;&gt;-->
+<!--&lt;!&ndash;      </div>&ndash;&gt;-->
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;  </div>&ndash;&gt;-->
+<!--&lt;!&ndash;</div>&ndash;&gt;-->
+
+<!--  <div class="modal fade" id="workoutsModal" tabindex="-1" aria-labelledby="workoutsModalLabel" aria-hidden="true">-->
+<!--  <div class="modal-dialog">-->
+<!--    <div class="modal-content">-->
+<!--      <div class="modal-header" style="bakground-color:#020606;color:white;">-->
+<!--        <h5 class="modal-title">Modal title</h5>-->
+<!--        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
+<!--      </div>-->
+<!--      <div class="modal-body" style="background-color: #modal-body-color;">-->
+<!--&lt;!&ndash;        <p>{{dis_work}}</p>&ndash;&gt;-->
+<!--          <ul>-->
+<!--            {% for i in dis_work %}-->
+
+<!--            <li>{{i}}</li>-->
+<!--            {% endfor %}-->
+<!--        </ul>-->
+<!--      </div>-->
+<!--      <div class="modal-footer">-->
+<!--        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+<!--        <button type="button" class="btn btn-primary">Save changes</button>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+
+
+
+<!--<div class="modal fade" id="dietsModal" tabindex="-1" aria-labelledby="dietsModalLabel" aria-hidden="true">-->
+<!--  <div class="modal-dialog">-->
+<!--    <div class="modal-content">-->
+<!--      <div class="modal-header" style="bakground-color:#020606;color:white;">-->
+<!--        <h5 class="modal-title">Modal title</h5>-->
+<!--        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
+<!--      </div>-->
+<!--      <div class="modal-body" style="background-color: #modal-body-color;">-->
+<!--&lt;!&ndash;        <p>{{dis_diet}}</p>&ndash;&gt;-->
+<!--          <ul>-->
+<!--            {% for i in dis_diet %}-->
+
+<!--            <li>{{i}}</li>-->
+<!--            {% endfor %}-->
+<!--        </ul>-->
+<!--      </div>-->
+<!--      <div class="modal-footer">-->
+<!--        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+<!--        <button type="button" class="btn btn-primary">Save changes</button>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+
+
+
+<!--&lt;!&ndash;  <p>{{predict_disease}}</p>&ndash;&gt;-->
+<!--&lt;!&ndash;  <p>{{dis_desc}}</p>&ndash;&gt;-->
+<!--&lt;!&ndash;  <p>{{dis_prec}}</p>&ndash;&gt;-->
+<!--&lt;!&ndash;  <p>{{dis_work}}</p>&ndash;&gt;-->
+<!--&lt;!&ndash;  <p>{{dis_diet}}</p>&ndash;&gt;-->
+
+
+<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>-->
+<!--  </body>-->
+<!--</html>-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Care Center | AI Health Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f4f8fb;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0d6efd, #20c997);
+      color: white;
+      border-radius: 15px;
+      padding: 40px;
+    }
+    .result-card {
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .result-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .icon-box {
+      font-size: 36px;
+      color: #0d6efd;
+    }
+    .modal-header {
+      background: #0d6efd;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">HealthCenter</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="container mt-5">
+  <div class="hero text-center">
+    <h1>AI Health Care Assistant</h1>
+    <p>Enter your symptoms and get instant AI-powered health insights</p>
+
+    <form action="/predict" method="post" class="row justify-content-center mt-4">
+      <div class="col-md-8">
+        <input type="text" name="symptoms" class="form-control form-control-lg"
+               placeholder="Example: itching, cough, fever" required>
+      </div>
+      <div class="col-md-3 mt-3 mt-md-0">
+        <button class="btn btn-light btn-lg w-100">
+          <i class="bi bi-search-heart"></i> Predict
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if predict_disease %}
+<!-- RESULTS -->
+<div class="container mt-5">
+  <h2 class="text-center mb-4">AI Diagnosis Result</h2>
+
+  <div class="row g-4 text-center">
+
+    <div class="col-md-3">
+      <div class="card result-card p-4" data-bs-toggle="modal" data-bs-target="#diseaseModal">
+        <div class="icon-box"><i class="bi bi-bug"></i></div>
+        <h5 class="mt-3">Disease</h5>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card result-card p-4" data-bs-toggle="modal" data-bs-target="#descriptionModal">
+        <div class="icon-box"><i class="bi bi-file-text"></i></div>
+        <h5 class="mt-3">Description</h5>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card result-card p-4" data-bs-toggle="modal" data-bs-target="#precautionModal">
+        <div class="icon-box"><i class="bi bi-shield-check"></i></div>
+        <h5 class="mt-3">Precautions</h5>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card result-card p-4" data-bs-toggle="modal" data-bs-target="#workoutModal">
+        <div class="icon-box"><i class="bi bi-heart-pulse"></i></div>
+        <h5 class="mt-3">Workouts</h5>
+      </div>
+    </div>
+
+<!--    <div class="col-md-3 mx-auto">-->
+<!--      <div class="card result-card p-4" data-bs-toggle="modal" data-bs-target="#dietModal">-->
+<!--        <div class="icon-box"><i class="bi bi-egg-fried"></i></div>-->
+<!--        <h5 class="mt-3">Diet Plan</h5>-->
+<!--      </div>-->
+<!--    </div>-->
+
+<!--    <div class="col-md-3 mx-auto">-->
+<!--      <div class="card result-card p-4" data-bs-toggle="modal" data-bs-target="#medicationModal">-->
+<!--        <div class="icon-box"><i class="bi bi-capsule"></i></div>-->
+<!--        <h5 class="mt-3">Medications</h5>-->
+<!--      </div>-->
+<!--    </div>-->
+
+      <div class="row g-4 justify-content-center mt-2">
+
+  <div class="col-md-3">
+    <div class="card result-card p-4" data-bs-toggle="modal" data-bs-target="#dietModal">
+      <div class="icon-box"><i class="bi bi-egg-fried"></i></div>
+      <h5 class="mt-3">Diet Plan</h5>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card result-card p-4" data-bs-toggle="modal" data-bs-target="#medicationModal">
+      <div class="icon-box"><i class="bi bi-capsule"></i></div>
+      <h5 class="mt-3">Medications</h5>
+    </div>
+  </div>
+
+</div>
+
+  </div>
+</div>
+{% endif %}
+
+<!-- DISEASE MODAL -->
+<div class="modal fade" id="diseaseModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Predicted Disease</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        {{ predict_disease }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DESCRIPTION -->
+<div class="modal fade" id="descriptionModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Description</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        {{ dis_desc }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRECAUTIONS -->
+<div class="modal fade" id="precautionModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Precautions</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          {% for i in dis_prec %}
+            <li>{{ i }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKOUT -->
+<div class="modal fade" id="workoutModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Workouts</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          {% for i in dis_work %}
+            <li>{{ i }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIET -->
+<div class="modal fade" id="dietModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Diet Plan</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          {% for i in dis_diet %}
+            <li>{{ i }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEDICATION -->
+<div class="modal fade" id="medicationModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Medications</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          {% for i in medicines %}
+            <li>{{ i }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
